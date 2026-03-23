@@ -43,7 +43,6 @@ This project demonstrates how to build a more production-aware AI architecture t
 
 ## High-Level Architecture
 
-```text
 User Query
    ↓
 Complexity Router
