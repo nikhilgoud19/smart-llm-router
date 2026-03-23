@@ -40,7 +40,7 @@ This project demonstrates how to build a more production-aware AI architecture t
 - Easy and hard benchmark evaluation pipelines
 
 ---
-
+```
 ## High-Level Architecture
 
 User Query
@@ -50,75 +50,105 @@ Complexity Router
    └── System 2 (stronger reasoning path)
    ↓
 Response + Metrics + Logs
+```
 
-Routing Logic
+## Routing Logic
 
 The router combines multiple signals:
 
-Semantic similarity
-Query embeddings are compared against labeled example groups:
-simple queries
-complex queries
-Keyword-based complexity cues
-Examples:
-compare
-design
-debug
-root cause
-tradeoff
-Intent adjustments
-definition-style queries are treated differently from comparison-style queries
-this helps reduce false positives on queries like:
-“Define debugging.”
-“What is the root cause?”
-Fallback policy
-if confidence is very low, the system can escalate to the stronger path
-System Paths
-System 1 — Local cheap path
+- **Semantic similarity**
+
+     - Query embeddings are compared against labeled example groups:
+
+        - simple queries
+
+        - complex queries
+  
+- **Keyword-based complexity cues**
+
+     - Examples:
+
+        - compare
+
+        - design
+
+        - debug
+
+        - root cause
+
+        - tradeoff
+
+- **Intent adjustments**
+
+     - definition-style queries are treated differently from comparison-style queries this helps reduce false positives on queries like
+
+     - “Define debugging.”
+
+     - “What is the root cause?”
+  
+- **Fallback policy**
+  
+   - if confidence is very low, the system can escalate to the stronger path
+
+## System Paths
+
+### System 1 — Local Cheap Path
 
 System 1 uses a local Ollama-served model:
 
-llama3.2:3b
+- `llama3.2:3b`
 
 This path handles simple queries such as:
 
-“What is Docker?”
-“What is overfitting?”
-“What is an embedding?”
-System 2 — Strong reasoning path
+- “What is Docker?”
+- “What is overfitting?”
+- “What is an embedding?”
 
-System 2 is currently represented as a reasoning-oriented path placeholder for complex queries.
+---
 
-It is designed for queries such as:
+### System 2 — Strong Reasoning Path
 
-“Compare RAG and fine-tuning for enterprise search.”
-“Debug this Python code and explain the root cause.”
-“Design a cost-efficient LLM pipeline.”
+System 2 is designed for more complex, reasoning-heavy queries.
 
-This path can later be connected to a stronger hosted model such as Anthropic Claude or another reasoning-capable API.
+Examples:
 
-API
-Health check
+- “Compare RAG and fine-tuning for enterprise search.”
+- “Debug this Python code and explain the root cause.”
+- “Design a cost-efficient LLM pipeline.”
 
+Currently, this path is implemented as a reasoning-oriented placeholder, but it can be extended to use a stronger hosted model such as **Anthropic Claude** or another advanced LLM.
+
+---
+
+
+## API
+
+### Health check
+
+**Endpoint:**
 GET /
 
-Returns:
-
+**Returns:**
 {
   "status": "ok",
   "message": "Smart LLM Router API is running"
 }
-Route a query
 
+---
+
+### Route a query
+
+**Endpoint:**
 POST /route
 
-Request body:
-
+**Request body:**
 {
   "query": "What is Docker?"
 }
 
-Example response:
+---
+
+### Example response
 
 {
   "query": "what is docker?",
@@ -135,65 +165,78 @@ Example response:
   "estimated_cost_usd": 0.001,
   "response": "Docker is a containerization platform..."
 }
-Evaluation
+
+---
+
+## Evaluation
 
 The system was evaluated on two benchmarks:
 
-1. Easy benchmark
+### 1. Easy benchmark
 
 A clean set of clearly simple vs clearly complex queries.
 
-Results
+**Results**
 
-Accuracy: 100%
-Average confidence: 0.1125
-Predicted System 2 rate: 50%
-2. Hard benchmark
+- Accuracy: 100%
+- Average confidence: 0.1125
+- Predicted System 2 rate: 50%
+
+---
+
+### 2. Hard benchmark
 
 A more ambiguous set with:
 
-keyword traps
-short-but-complex queries
-definition-style queries containing complexity terms
+- keyword traps  
+- short-but-complex queries  
+- definition-style queries containing complexity terms  
 
-Results
+**Results**
 
-Accuracy: 87.5%
-Average confidence: 0.0661
-Predicted System 2 rate: 62.5%
-Hard-set failure analysis
+- Accuracy: 87.5%
+- Average confidence: 0.0661
+- Predicted System 2 rate: 62.5%
+
+---
+
+### Hard-set failure analysis
 
 Remaining errors were mostly:
 
-low-confidence definition-style queries containing terms like:
-debug
-root cause
+- low-confidence definition-style queries containing terms like:
+  - debug
+  - root cause
 
 This suggests the router behaves reasonably on ambiguity, but still over-escalates some borderline concept-definition queries.
 
-Logging and Observability
+---
+
+## Logging and Observability
 
 Each request is logged in structured JSONL format with fields such as:
 
-timestamp
-query
-original_route
-final_route
-confidence
-confidence_label
-latency_seconds
-estimated_cost_usd
-model_path
-response_preview
+- timestamp  
+- query  
+- original_route  
+- final_route  
+- confidence  
+- confidence_label  
+- latency_seconds  
+- estimated_cost_usd  
+- model_path  
+- response_preview  
 
 This makes it easy to analyze:
 
-route distribution
-low-confidence traffic
-average latency
-system usage over time
+- route distribution  
+- low-confidence traffic  
+- average latency  
+- system usage over time  
 
-Example log record:
+---
+
+### Example log record
 
 {
   "query": "what is docker?",
@@ -208,7 +251,11 @@ Example log record:
   "response_preview": "Docker is a containerization platform...",
   "timestamp": "2026-03-23T00:58:38.707066"
 }
-Project Structure
+
+---
+
+## Project Structure
+```
 smart-llm-router/
 ├── app/
 │   ├── __init__.py
@@ -233,48 +280,74 @@ smart-llm-router/
 │   └── router_04_evaluation.ipynb
 ├── README.md
 └── requirements.txt
+```
+---
 
-Tech Stack
-Python
-FastAPI
-SentenceTransformers
-scikit-learn
-Ollama
-Llama 3.2 3B
-Pandas
-Jupyter Notebook
-How to Run
-1. Install dependencies
+## Tech Stack
+
+- Python  
+- FastAPI  
+- SentenceTransformers  
+- scikit-learn  
+- Ollama  
+- Llama 3.2 3B  
+- Pandas  
+- Jupyter Notebook  
+
+---
+
+## How to Run
+
+### 1. Install dependencies
+
 pip install -r requirements.txt
-2. Make sure Ollama is installed
+
+---
+
+### 2. Make sure Ollama is installed
 
 Install Ollama and pull the local model:
 
 ollama pull llama3.2:3b
-3. Start the FastAPI app
+
+---
+
+### 3. Start the FastAPI app
+
 python -m uvicorn app.main:app --reload
-4. Open the interactive docs
+
+---
+
+### 4. Open the interactive docs
+
 http://127.0.0.1:8000/docs
-Future Improvements
-Connect System 2 to a real hosted reasoning model
-Add stronger calibration for low-confidence definition-style queries
-Support 3-way routing:
-simple
-medium
-complex
-Add dashboard visualizations for logs and route analytics
-Deploy the API publicly
-Compare local vs hosted System 1 tradeoffs
-Add request IDs and richer tracing
-Key Takeaways
+
+---
+
+## Future Improvements
+
+- Connect System 2 to a real hosted reasoning model  
+- Add stronger calibration for low-confidence definition-style queries  
+- Support 3-way routing:
+  - simple  
+  - medium  
+  - complex  
+- Add dashboard visualizations for logs and route analytics  
+- Deploy the API publicly  
+- Compare local vs hosted System 1 tradeoffs  
+- Add request IDs and richer tracing  
+
+---
+
+## Key Takeaways
 
 This project demonstrates that AI systems should be designed as software systems, not just prompt wrappers.
 
 It focuses on:
 
-routing
-observability
-evaluation
-tradeoffs between cost, latency, and reasoning quality
+- routing  
+- observability  
+- evaluation  
+- tradeoffs between cost, latency, and reasoning quality  
 
 Rather than sending every query to the most expensive model, the system attempts to make routing decisions that are more viable in a production environment.
