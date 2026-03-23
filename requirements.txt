@@ -1,0 +1,12 @@
+fastapi
+uvicorn
+sentence-transformers
+scikit-learn
+pandas
+numpy
+requests
+transformers
+torch
+sentencepiece
+jupyter
+anthropic

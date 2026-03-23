@@ -1,0 +1,17 @@
+query,expected_route
+What is overfitting?,system_1
+What is Docker?,system_1
+What is an embedding?,system_1
+Define transformer in simple terms.,system_1
+Summarize this paragraph.,system_1
+What is cosine similarity?,system_1
+Explain bias in machine learning.,system_1
+What is FastAPI?,system_1
+Compare RAG and fine-tuning for enterprise search.,system_2
+Debug this Python code and explain the root cause.,system_2
+Design a cost-efficient LLM pipeline.,system_2
+Plan a scalable retrieval architecture for enterprise documents.,system_2
+Compare vector databases for production use.,system_2
+Analyze the root cause of this backend latency issue.,system_2
+Design a low-latency multi-model AI system.,system_2
+Evaluate tradeoffs between fine-tuning and prompting.,system_2

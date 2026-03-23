@@ -1,0 +1,17 @@
+query,expected_route
+What is the difference between RAG and fine-tuning?,system_2
+Explain why this code fails.,system_2
+What does tradeoff mean in system design?,system_2
+Compare Docker and virtual machines briefly.,system_2
+Plan a basic API architecture.,system_2
+Summarize the pros and cons of RAG.,system_2
+How would you debug a slow API?,system_2
+What are the tradeoffs between local and hosted models?,system_2
+Explain vector databases in simple terms.,system_1
+What is architecture?,system_1
+Define debugging.,system_1
+What does reasoning mean in AI?,system_1
+What is the root cause?,system_1
+What is a pipeline?,system_1
+Explain latency in simple words.,system_1
+What is prompt engineering?,system_1

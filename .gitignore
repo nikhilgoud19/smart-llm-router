@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+
+.env
+venv/
+.venv/
+
+logs/
+data/eval_results.csv
+data/eval_results_hard.csv
+
+.DS_Store
+Thumbs.db
